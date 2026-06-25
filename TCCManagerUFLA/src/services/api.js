@@ -16,7 +16,7 @@ api.interceptors.response.use(
       error.response?.data?.detail ||
       error.response?.data?.message ||
       error.message ||
-      'Nao foi possivel concluir a requisicao.';
+      'Não foi possível concluir a requisição.';
 
     return Promise.reject({
       ...error,

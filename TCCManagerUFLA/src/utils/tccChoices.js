@@ -1,13 +1,13 @@
 export const TIPO_OPTIONS = [
   { value: 'MONOGRAFIA', label: 'Monografia' },
-  { value: 'RELATORIO_ESTAGIO', label: 'Relatorio de Estagio' },
-  { value: 'RELATORIO_TECNICO', label: 'Relatorio Tecnico' },
+  { value: 'RELATORIO_ESTAGIO', label: 'Relatório de Estágio' },
+  { value: 'RELATORIO_TECNICO', label: 'Relatório Técnico' },
   { value: 'ARTIGO', label: 'Artigo' },
 ];
 
 export const IDIOMA_OPTIONS = [
-  { value: 'PT', label: 'Portugues' },
-  { value: 'EN', label: 'Ingles' },
+  { value: 'PT', label: 'Português' },
+  { value: 'EN', label: 'Inglês' },
 ];
 
 export const SEMESTRE_OPTIONS = [

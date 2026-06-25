@@ -25,7 +25,7 @@ function Professors() {
           })),
         );
       } catch (err) {
-        setError(err.friendlyMessage || 'Nao foi possivel carregar os professores.');
+        setError(err.friendlyMessage || 'Não foi possível carregar os professores.');
       } finally {
         setLoading(false);
       }
@@ -40,7 +40,7 @@ function Professors() {
 
   return (
     <>
-      <PageTitle title="Professores" subtitle="Docentes disponiveis para orientacao e banca." />
+      <PageTitle title="Professores" subtitle="Docentes disponíveis para orientação e participação em bancas." />
       <ErrorAlert message={error} />
       <SimpleDataTable
         emptyTitle="Nenhum professor encontrado"

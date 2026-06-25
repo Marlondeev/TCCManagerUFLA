@@ -43,7 +43,7 @@ function Dashboard() {
         setError('');
         setEstatisticas(await buscarEstatisticas());
       } catch (err) {
-        setError(err.friendlyMessage || 'Nao foi possivel carregar as estatisticas.');
+        setError(err.friendlyMessage || 'Não foi possível carregar as estatísticas.');
       } finally {
         setLoading(false);
       }
@@ -63,12 +63,12 @@ function Dashboard() {
     <>
       <PageTitle
         title="Dashboard"
-        subtitle="Visao geral dos Trabalhos de Conclusao de Curso acompanhados pela plataforma."
+        subtitle="Visão geral dos Trabalhos de Conclusão de Curso acompanhados pela plataforma."
       />
       <ErrorAlert message={error} />
 
       {!estatisticas ? (
-        <EmptyState title="Sem estatisticas" message="Verifique se o backend esta rodando e populado." />
+        <EmptyState title="Sem estatísticas" message="Verifique se o backend está em execução e possui dados cadastrados." />
       ) : (
         <>
           <Row className="g-3 mb-4">
@@ -77,7 +77,7 @@ function Dashboard() {
             </Col>
             <Col md={6} xl={3}>
               <DashboardCard
-                title="Em elaboracao"
+                title="Em elaboração"
                 value={estatisticas.por_status?.['Em Elaboração'] || 0}
                 icon="bi-pencil-square"
                 tone="blue"

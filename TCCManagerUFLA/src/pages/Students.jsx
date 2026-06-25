@@ -20,7 +20,7 @@ function Students() {
         const cursosById = indexById(cursos);
         setRows(alunos.map((aluno) => ({ ...aluno, curso_nome: cursosById[aluno.curso]?.nome || '-' })));
       } catch (err) {
-        setError(err.friendlyMessage || 'Nao foi possivel carregar os alunos.');
+        setError(err.friendlyMessage || 'Não foi possível carregar os alunos.');
       } finally {
         setLoading(false);
       }
@@ -43,7 +43,7 @@ function Students() {
         columns={[
           { key: 'id', label: 'ID', render: (row) => `#${row.id}` },
           { key: 'nome', label: 'Nome' },
-          { key: 'matricula', label: 'Matricula' },
+          { key: 'matricula', label: 'Matrícula' },
           { key: 'curso_nome', label: 'Curso' },
         ]}
       />

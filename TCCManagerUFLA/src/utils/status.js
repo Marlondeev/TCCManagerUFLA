@@ -1,5 +1,5 @@
 export const STATUS_OPTIONS = [
-  { value: '0', label: 'Em Elaboracao', apiLabel: 'Em Elaboração', variant: 'secondary' },
+  { value: '0', label: 'Em Elaboração', apiLabel: 'Em Elaboração', variant: 'secondary' },
   { value: '1', label: 'Enviado', apiLabel: 'Enviado', variant: 'warning' },
   { value: '2', label: 'Aprovado', apiLabel: 'Aprovado', variant: 'success' },
   { value: '3', label: 'Reprovado', apiLabel: 'Reprovado', variant: 'danger' },

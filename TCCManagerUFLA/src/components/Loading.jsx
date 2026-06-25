@@ -1,6 +1,6 @@
 import { Spinner } from 'react-bootstrap';
 
-function Loading({ message = 'Carregando informacoes...' }) {
+function Loading({ message = 'Carregando informações...' }) {
   return (
     <div className="state-box">
       <Spinner animation="border" variant="success" />

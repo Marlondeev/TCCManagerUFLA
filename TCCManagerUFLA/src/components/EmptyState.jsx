@@ -1,4 +1,4 @@
-function EmptyState({ title = 'Nenhum registro encontrado', message = 'Ajuste os filtros ou cadastre novas informacoes.' }) {
+function EmptyState({ title = 'Nenhum registro encontrado', message = 'Ajuste os filtros ou cadastre novas informações.' }) {
   return (
     <div className="state-box empty-state">
       <i className="bi bi-inbox" />

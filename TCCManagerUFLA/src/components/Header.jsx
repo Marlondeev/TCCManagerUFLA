@@ -13,14 +13,14 @@ function Header({ onToggleSidebar }) {
           <i className="bi bi-list" />
         </Button>
         <div>
-          <p className="header-kicker mb-1">Gestao Academica</p>
+          <p className="header-kicker mb-1">Gestão Acadêmica</p>
           <h1 className="header-title mb-0">TCC Manager UFLA</h1>
         </div>
       </div>
 
       <div className="header-badge d-none d-md-flex">
         <i className="bi bi-mortarboard" />
-        <span>Trabalhos de Conclusao de Curso</span>
+        <span>Trabalhos de Conclusão de Curso</span>
       </div>
     </header>
   );

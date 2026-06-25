@@ -1,11 +1,10 @@
-import { Button, Form, Table } from 'react-bootstrap';
+import { Button, Table } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { STATUS_OPTIONS } from '../utils/status';
 import { getFileUrl } from '../utils/files';
-import StatusBadge from './StatusBadge';
 import EmptyState from './EmptyState';
+import StatusDropdown from './StatusDropdown';
 
-function TccTable({ tccs, onStatusChange, onDelete }) {
+function TccTable({ tccs, onStatusChange, onDelete, actionLoading = false }) {
   if (!tccs.length) {
     return <EmptyState title="Nenhum TCC encontrado" message="Tente alterar os filtros ou cadastre um novo TCC." />;
   }
@@ -16,13 +15,13 @@ function TccTable({ tccs, onStatusChange, onDelete }) {
         <thead>
           <tr>
             <th>ID</th>
-            <th>Titulo</th>
+            <th>Título</th>
             <th>Aluno</th>
             <th>Orientador</th>
             <th>Curso</th>
             <th>Status</th>
             <th>PDF</th>
-            <th className="text-end">Acoes</th>
+            <th className="text-end">Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -34,21 +33,11 @@ function TccTable({ tccs, onStatusChange, onDelete }) {
               <td>{tcc.orientador_nome}</td>
               <td>{tcc.curso_nome}</td>
               <td>
-                <div className="d-flex flex-column gap-2">
-                  <StatusBadge status={tcc.status} />
-                  <Form.Select
-                    size="sm"
-                    value={String(tcc.status)}
-                    onChange={(event) => onStatusChange(tcc, event.target.value)}
-                    aria-label={`Alterar status do TCC ${tcc.id}`}
-                  >
-                    {STATUS_OPTIONS.map((status) => (
-                      <option key={status.value} value={status.value}>
-                        {status.label}
-                      </option>
-                    ))}
-                  </Form.Select>
-                </div>
+                <StatusDropdown
+                  status={tcc.status}
+                  disabled={actionLoading}
+                  onChange={(status) => onStatusChange(tcc, status)}
+                />
               </td>
               <td>
                 {tcc.arquivo ? (
@@ -67,7 +56,13 @@ function TccTable({ tccs, onStatusChange, onDelete }) {
                   <Button as={Link} to={`/tccs/${tcc.id}/editar`} size="sm" variant="outline-secondary" title="Editar">
                     <i className="bi bi-pencil" />
                   </Button>
-                  <Button size="sm" variant="outline-danger" onClick={() => onDelete(tcc)} title="Excluir">
+                  <Button
+                    size="sm"
+                    variant="outline-danger"
+                    disabled={actionLoading}
+                    onClick={() => onDelete(tcc)}
+                    title="Excluir"
+                  >
                     <i className="bi bi-trash" />
                   </Button>
                 </div>

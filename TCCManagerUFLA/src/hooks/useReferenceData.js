@@ -21,7 +21,7 @@ function useReferenceData() {
         const [alunos, professores, cursos] = await Promise.all([listarAlunos(), listarProfessores(), listarCursos()]);
         setData({ alunos, professores, cursos });
       } catch (err) {
-        setError(err.friendlyMessage || 'Nao foi possivel carregar dados auxiliares.');
+        setError(err.friendlyMessage || 'Não foi possível carregar os dados auxiliares.');
       } finally {
         setLoading(false);
       }

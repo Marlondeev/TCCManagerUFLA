@@ -16,7 +16,7 @@ function Courses() {
         setLoading(true);
         setRows(await listarCursos());
       } catch (err) {
-        setError(err.friendlyMessage || 'Nao foi possivel carregar os cursos.');
+        setError(err.friendlyMessage || 'Não foi possível carregar os cursos.');
       } finally {
         setLoading(false);
       }
@@ -31,7 +31,7 @@ function Courses() {
 
   return (
     <>
-      <PageTitle title="Cursos" subtitle="Cursos cadastrados para vinculacao dos alunos." />
+      <PageTitle title="Cursos" subtitle="Cursos cadastrados para vinculação dos alunos." />
       <ErrorAlert message={error} />
       <SimpleDataTable
         emptyTitle="Nenhum curso encontrado"
@@ -40,7 +40,7 @@ function Courses() {
           { key: 'id', label: 'ID', render: (row) => `#${row.id}` },
           { key: 'nome', label: 'Nome' },
           { key: 'sigla', label: 'Sigla' },
-          { key: 'codigo', label: 'Codigo' },
+          { key: 'codigo', label: 'Código' },
         ]}
       />
     </>

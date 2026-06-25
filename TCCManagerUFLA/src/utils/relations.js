@@ -17,10 +17,10 @@ export function hydrateTcc(tcc, relations) {
 
   return {
     ...tcc,
-    aluno_nome: aluno?.nome || 'Aluno nao encontrado',
-    orientador_nome: orientador?.nome || 'Orientador nao encontrado',
+    aluno_nome: aluno?.nome || 'Aluno não encontrado',
+    orientador_nome: orientador?.nome || 'Orientador não encontrado',
     coorientador_nome: coorientador?.nome || '',
-    curso_nome: curso?.nome || 'Curso nao encontrado',
+    curso_nome: curso?.nome || 'Curso não encontrado',
     curso_id: curso?.id || '',
   };
 }

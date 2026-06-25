@@ -25,7 +25,7 @@ function Departments() {
           })),
         );
       } catch (err) {
-        setError(err.friendlyMessage || 'Nao foi possivel carregar os departamentos.');
+        setError(err.friendlyMessage || 'Não foi possível carregar os departamentos.');
       } finally {
         setLoading(false);
       }
@@ -40,7 +40,7 @@ function Departments() {
 
   return (
     <>
-      <PageTitle title="Departamentos" subtitle="Departamentos vinculados as unidades academicas." />
+      <PageTitle title="Departamentos" subtitle="Departamentos vinculados às unidades acadêmicas." />
       <ErrorAlert message={error} />
       <SimpleDataTable
         emptyTitle="Nenhum departamento encontrado"
@@ -49,7 +49,7 @@ function Departments() {
           { key: 'id', label: 'ID', render: (row) => `#${row.id}` },
           { key: 'nome', label: 'Nome' },
           { key: 'sigla', label: 'Sigla' },
-          { key: 'unidade_nome', label: 'Unidade academica' },
+          { key: 'unidade_nome', label: 'Unidade acadêmica' },
         ]}
       />
     </>
